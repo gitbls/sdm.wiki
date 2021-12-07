@@ -8,4 +8,4 @@ That's exactly what `--fstab` does for you, and eliminates the need to use a Cus
 
 sdm copies the file you provide to /etc/sdm/assets in the IMG, and then processes that during the system FirstBoot, by appending it to /etc/fstab.
 
-**NOTE: **No matter which mechanism you use, you'll need to create the mount point directories in the image during Phase 1 using a Custom Phase Script.
+**NOTE:** No matter which mechanism you use, you'll need to create the mount point directories in the image during Phase 1 using a Custom Phase Script.
