@@ -18,7 +18,7 @@ sdm consists of a primary script sdm and several supporting scripts:
 
     * There is no restriction that the *xapps* list actually contains X Windows apps; it can be used as a set of secondary apps if desired.
 
-    * App installation is enabled by providing the *apps* and/or *xapps* values to the `--poptions` command switch.
+    * App installation is enabled by providing the *apps* and/or *xapps* values to the `--poptions` command switch. In other words, to have sdm install apps you need to specify the set of apps using --apps (or --xapps) AND --poptions apps (or xapps).
 
     * sdm does not *require* that you separate your app list into "apps" and "X apps". This is done solely to provide you with more fine-grained control over app selection. For instance, you might not want to install the X apps into a server image, but want both sets installed on a Desktop configuration.
 
