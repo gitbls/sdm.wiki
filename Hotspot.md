@@ -3,8 +3,8 @@ The --hotspot switch is used to install a hotspot into the image
 Hotspot configuration is done with the `--hotspot` switch.
 
 * `--hotspot` *config-file* &mdash; Install and Configure a hotspot (Access Point). This is done in accordance with the guides on the Raspberry Pi website:
-    * [https://www.raspberrypi.org/documentation/configuration/wireless/access-point-routed.md](URL)
-    * [https://www.raspberrypi.org/documentation/configuration/wireless/access-point-bridged.md](URL)
+    * [](https://www.raspberrypi.org/documentation/configuration/wireless/access-point-routed.md)
+    * [](https://www.raspberrypi.org/documentation/configuration/wireless/access-point-bridged.md)
     
     When `--hotspot` is used, the hotspot is installed and configured at the end of Phase 1. The system is set to automatically restart at the completion of FirstBoot to help ensure that the hotspot is correctly configured. **Check the logs!**
 
