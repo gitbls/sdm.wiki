@@ -20,15 +20,6 @@ If you want to do any logging in your Burn Scripts, execute the command `source 
 
 The `--b2script` script will be copied to /etc/sdm/assets on the SD Card/image before the nspawn, and is not deleted.
 
-## What are Burn Scripts good for?
-
-Burn Scripts can be used to further customize an SD Card for a specific host when it's burned. For instance:
-
-* If you want to copy specific files onto an SD Card for a specific host, use `--b1script`
-* If you want to install packages for a specific host onto its SD Card, use `--b2script`
-
-## Command-Line customization switches that can be used with --burn
-
 These switches can be used with `--burn`. When used this way, they affect only the output SSD/SD Card, and not the IMG file.
 
 * `--apip`
