@@ -1,4 +1,3 @@
-# Examples
 
 * `sudo /usr/local/sdm/sdm --customize --poptions apps --apps @myapps --hdmigroup 2 --hdmimode 82 2020-08-20-raspios-buster-armhf-full.img`
 
