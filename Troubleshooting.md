@@ -1,5 +1,3 @@
-## Where to look for details and hints from sdm when something doesn't work as expected
-
 sdm places important files in the IMG in `/etc/sdm` that are used to control its operation and log status.
 
 * *apt.log* contains all the apt command output (package installs) done during the SD Card creation
