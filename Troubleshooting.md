@@ -10,7 +10,7 @@ sdm places important files in the IMG in `/etc/sdm` that are used to control its
 
 * *1piboot.conf* is the configuration file used when the IMG was customized
 
-* *auto-1piboot* is used by sdm to implement settings that must be delayed until the FirstBoot service runs. See https://github.com/gitbls/sdm/wiki/FirstBoot
+* *auto-1piboot* is used by sdm to implement settings that must be delayed until the FirstBoot service runs. See https://github.com/gitbls/sdm/wiki/First-Boot-Service
 
 * *custom.ized* tells sdm that the image has been customized. If this exists, sdm will not rerun Phase 0 unless you answer Y to the query at the start of customization. You can avoid the prompt by including the `--redo-customize` switch on the command line.
 
