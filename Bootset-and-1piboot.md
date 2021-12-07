@@ -1,4 +1,4 @@
-## # raspi-config control using 1piboot.conf and the --bootset command switch
+## raspi-config control using 1piboot.conf and the --bootset command switch
 
 1piboot/1piboot.conf is a configuration file that describes RasPiOS-related configuration settings to be made in your image. Configuration settings are made when the system first boots. All of these settings use raspi-config to make the actual changes to the system. sdm does not syntax check the settings.
 
