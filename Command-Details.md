@@ -170,6 +170,7 @@ These switches can be used with `--burn`. When used this way, they affect only t
 * `--b2script`
 * `--bootscripts`
 * `--dhcpcd`
+* `--expand-root`
 * `--exports`
 * `--keymap`
 * `--locale`
