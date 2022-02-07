@@ -16,9 +16,13 @@ In the second and third cases, your script wants to do things in the context of 
 
 The argument to both switches is a /complete/path/to/script.
 
-If you want to do any logging in your Burn Scripts, execute the command `source /mnt/sdm/usr/local/sdm/sdm-cparse` (for `--b0script`) or `source /usr/local/sdm/sdm-cparse` (for `--b1script`) at the top of your script. You can then use `logtoboth "string to log"` to write additional log entries onto the SD Card.
+## Logging into /etc/sdm/history
+* For `--b0script`: Use `logtoboth "string to log"` in your `--b0script`
+* For `--b1script`: `source /usr/local/sdm/sdm-cparse` (for `--b1script`) at the top of your script, then use `logtoboth "string to log"` 
 
 The `--b1script` script will be copied to /etc/sdm/assets on the SD Card/image before the nspawn, and is not deleted.
+
+## Switches that work with --burn
 
 These switches can be used with `--burn`. When used this way, they affect only the output SSD/SD Card, and not the IMG file.
 
