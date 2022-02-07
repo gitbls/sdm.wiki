@@ -22,6 +22,8 @@ The argument to both switches is a /complete/path/to/script.
 
 The `--b1script` script will be copied to /etc/sdm/assets on the SD Card/image before the nspawn, and is not deleted.
 
+See https://github.com/gitbls/sdm/wiki/Example:-Burn-Scripts for examples of b0script and b1script
+
 ## Switches that work with --burn
 
 These switches can be used with `--burn`. When used this way, they affect only the output SSD/SD Card, and not the IMG file.
