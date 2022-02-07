@@ -54,8 +54,8 @@ sdm has a broad set of command switches. These can be specified in any case (UPP
 * `--apip` *IPaddr* &mdash; use the specified IP Address instead of the default 10.1.1.1. See https://github.com/gitbls/sdm/wiki/Captive-Portal for details.
 * `--aptcache` *IPaddr* &mdash; Use APT caching. The argument is the IP address of the apt-cacher-ng server
 * `--apt-dist-upgrade` &mdash; Some RasPiOS Bullseye images have a strange software configuration, which causes `apt-get upgrade` to fail. This switch forces sdm to use `apt-get --dist-upgrade` which updates correctly. [In the 2021-10-30 set of images, the "with Desktop" versions have a set of problematic VLC modules installed.]
-* `--b1script` *script* &mdash; Call *script* when burning. *script* will be called after the output has been burned, and operates in effectively a *Phase 0* environment. See https://github.com/gitbls/sdm/wiki/Burn-Scripts.
-* `--b2script` *script* &mdash; Like `--b1script`, but is called in an nspawn container. See https://github.com/gitbls/sdm/wiki/Burn-Scripts.
+* `--b0script` *script* &mdash; Call the function `do_b0script` in *script* when burning. *script* will be called after the output has been burned, and operates in effectively a *Phase 0* environment. See https://github.com/gitbls/sdm/wiki/Burn-Scripts.
+* `--b1script` *script* &mdash; Like `--b0script`, but is called in an nspawn container. See https://github.com/gitbls/sdm/wiki/Burn-Scripts.
 * `--batch` &mdash; Do not provide an interactive command prompt inside the nspawn container
 * `--bootadd` *key:value,key:value,...* &mdash; Add new keys/values to /boot/config.txt
 * `--bootconfig` *key:value,key:value,...* &mdash; Update existing, commented keys in /boot/config.txt
