@@ -1,4 +1,4 @@
-I timed how long it took to build my personal IMG from a "stock" RasPiOS Bullseye IMG. Times rounded to the closest minute. The Lite customization takes longer because I install XWindows, icewm, xterm, chromium-browser, firefox, and everything that those apps pull in.
+I timed how long it took to build my personal IMG from a "stock" RasPiOS Bullseye IMG. Times rounded to the closest minute. The Lite customization takes longer because I install XWindows, xdm, icewm, xterm, chromium-browser, firefox, and everything that those apps pull in, as opposed to the "with Desktop" system which doesn't need to install XWindows, the display manager, and window manager, since they're already installed.
 
 * Running RasPiOS on an SD Card and customizing an IMG located locally on that SD card
   * RasPiOS with Desktop: 7m
