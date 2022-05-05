@@ -43,7 +43,7 @@ function do_b0script() {
 #
 # Runs in an nspawn so references are direct
 #
-source /usr/local/sdm/sdm-cparse ; readparams
+source /etc/sdm/sdm-readparams
 logtoboth "* Start b1script for host '$hostname'"
 
 # Install pvn-specific packages
