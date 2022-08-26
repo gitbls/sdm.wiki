@@ -45,7 +45,9 @@ Of course, if there are applications or other configuration settings that you wa
 
 ## Operation
 
-sdm-gburn verifies that the files exist. It then reads and processes the data-file and prompts you for each user, displaying the configuration information it found for the user as well:
+sdm-gburn verifies that the files exist, and that the IMG is sdm-enhanced (certain functions will fail if it is not).
+
+It then reads and processes the data-file and prompts you for each user, displaying the configuration information it found for the user as well:
 ```
 p81/ssd/work$ sudo /l/work/sdm/sdm-gburn 2022-04-04-raspios-bullseye-arm64.img student3 /dev/sdc
 Configuration read for user 'bls'
@@ -68,8 +70,6 @@ Ready to burn '/dev/sdc' for user 'bls'? [Yes/no/skip/quit/list/help]
 ```
 
 ## b0script and b1script
-
-NOTE: b0script and b1script require that the IMG be sdm-enhanced.
 
 b0script and b1script burn files are described here: https://github.com/gitbls/sdm/wiki/Burn-Scripts. sdm-gburn generates burn scripts to fulfill the specified configuration for each user.
 
