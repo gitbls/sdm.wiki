@@ -6,7 +6,7 @@
 #
 function do_b0script() {
     logtoboth "* Start b0script for host '$hostname'"
-    [ "$SDMPT" == "" ] && echo "? SDMPT is undefined in do_b01script ; aborting" && return
+    [ "$SDMPT" == "" ] && echo "? SDMPT is undefined in do_b0script ; aborting" && return
     #
     # Copy to final location if related service already installed (or no service)
     # Copy to /etc/sdm/local-assets if service not yet installed (logwatch, apcupsd, chrony, etc)
