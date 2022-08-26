@@ -54,6 +54,7 @@ sdm has a broad set of command switches. These can be specified in any case (UPP
 * `--apip` *IPaddr* &mdash; use the specified IP Address instead of the default 10.1.1.1. See https://github.com/gitbls/sdm/wiki/Captive-Portal for details.
 * `--aptcache` *IPaddr* &mdash; Use APT caching. The argument is the IP address of the apt-cacher-ng server
 * `--apt-dist-upgrade` &mdash; Some RasPiOS Bullseye images have a strange software configuration, which causes `apt-get upgrade` to fail. This switch forces sdm to use `apt-get --dist-upgrade` which updates correctly. [In the 2021-10-30 set of images, the "with Desktop" versions have a set of problematic VLC modules installed.]
+* `--autologin` &mdash; Cause the user to autologin when the system restarts
 * `--b0script` *script* &mdash; Call the function `do_b0script` in *script* when burning. *script* will be called after the output has been burned, and operates in effectively a *Phase 0* environment. See https://github.com/gitbls/sdm/wiki/Burn-Scripts.
 * `--b1script` *script* &mdash; Like `--b0script`, but is called in an nspawn container. See https://github.com/gitbls/sdm/wiki/Burn-Scripts.
 * `--batch` &mdash; Do not provide an interactive command prompt inside the nspawn container
@@ -119,6 +120,7 @@ sdm has a broad set of command switches. These can be specified in any case (UPP
 * `--motd` *file* &mdash; Copy the specified file to /etc/motd. The original /etc/motd is renamed to /etc/motd.orig. You can easily create a null message of the day by using `--motd /dev/null`
 * `--mouse left` &mdash; If LXDE is installed, set the Mouse to be left-handed (for those that are in their right mind).
 * `--norestart` or `--noreboot` &mdash; Do not restart the system after the First Boot. This is useful if you set `--restart` when you build the image, but want to disable the automatic restart for a particular SD Card when you burn it.
+* `--nouser` &mdash; Enable customizing an IMG with no user configured. Primarily for use with `sdm-gburn`
 * `--nspawnsw` *"switches"* &mdash; Provide additional switches for the systemd-nspawn command. See `man systemd-nspawn`.
 * `--password-pi` *password* &mdash; Specify the password for the "pi" user. See https://github.com/gitbls/sdm/wiki/Passwords for details
 * `--password-root` *password* &mdash; Specify the password for root. See https://github.com/gitbls/sdm/wiki/Passwords for details
