@@ -4,7 +4,7 @@ sdm-gburn is a convenient way to burn a large number of SD cards for different u
 ```
 username password=thepassword,option,option,...
 ```
-username and password are required. All other options are optional. Valid options:
+username and password are required unless makeuser=no. All other options are optional. Valid options:
 
 * **password=*thepassword*** &mdash; The user's password
 * **keymap=*km*** &mdash; Keymap for user. See `sudo /usr/local/sdm/sdm --info keymap`
@@ -14,6 +14,7 @@ username and password are required. All other options are optional. Valid option
 * **wifissid=*wifissidforuser*** &mdash; WiFi SSID
 * **wifipassword=*wifipasswordforuser*** &mdash; WiFi password
 * **hostname=*userhostname*** &mdash; Host name. Default is the username
+* **makeuser=[yes|no]** &mdash; Add new user for given username/password. default is **yes**
 * **sudo=[yes|no]** &mdash; Enable sudo. Default is ***yes***
 * **piwiz=[yes|no]** &mdash; Enable piwiz. Default is ***no***
 * **autologin=[yes|no]** &mdash; Enable autologin. Default is ***no***
