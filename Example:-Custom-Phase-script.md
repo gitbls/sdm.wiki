@@ -4,10 +4,9 @@ This is my (lightly edited) personal Custom Phase script.
 # My sdm customizations
 #
 function loadparams() {
-    local cf="/usr/local/sdm/sdm-cparse"
-    [ "$SDMNSPAWN" == "Phase0" ] && cf="/mnt/sdm/$cf"
-    source $cf
-    readparams
+    local mpt=""
+    [ "$SDMNSPAWN" == "Phase0" ] && mpt=$SDMPT
+    source $mpt/etc/sdm/sdm-readparams
 }
 #
 # $1 is the phase: "0", "1", or "post-install"
@@ -18,8 +17,8 @@ if [ "$phase" == "0" ]
 then
     #
     # In Phase 0 all references to directories in the image
-    # must be preceded by /mnt/sdm. References not preceded
-    # by /mnt/sdm refer to the system on which sdm is running.
+    # must be preceded by $SDMPT. References not preceded
+    # by $SDMPT refer to the system on which sdm is running.
     # Hence easy to copy additional files into the image.
     #
     #
@@ -29,10 +28,10 @@ then
     logtoboth "> $pfx Create NFS mount points"
     for f in h k l rpi ssd
     do
-	[ ! -d /mnt/sdm/$f ] && mkdir /mnt/sdm/$f
+	[ ! -d $SDMPT/$f ] && mkdir $SDMPT/$f
     done
     
-    echo "#/home/${myuser}    192.168.42.0/24(rw,no_root_squash,no_subtree_check,insecure)" >> /mnt/sdm/etc/.my-personal-exports
+    echo "#/home/${myuser}    192.168.42.0/24(rw,no_root_squash,no_subtree_check,insecure)" >> $SDMPT/etc/.my-personal-exports
     
     logtoboth "> $pfx Copy /usr/local/bin config scripts"
     for f in \
@@ -41,52 +40,52 @@ then
 	    xdmset \
 	    tman 
     do
-        cp -f /rpi/local/$f /mnt/sdm/usr/local/bin
+        cp -f /rpi/local/$f $SDMPT/usr/local/bin
     done
     
     if [ "$myuser" != "" ]
     then
 	# I like to have the same environment on all my systems
 	# Copy in the files that I require everywhere
-	logtoboth "> $pfx Copy $myuser login files to /mnt/sdm/home/$myuser"
-	[ ! -d /mnt/sdm/home/$myuser ] && mkdir /mnt/sdm/home/$myuser
-	cp -f /home/$myuser/{.bashrc,.colordiffrc,.dircolors,.emacs,.inputrc,.vimrc,.Xmodmap,.Xdefaults,.tmux.conf} /mnt/sdm/home/$myuser
-	echo "source /home/$myuser/.bashrc" > /mnt/sdm/home/$myuser/.bash_profile
-	chmod 755 /mnt/sdm/home/$myuser/.bash_profile
-	[ ! -d /mnt/sdm/home/$myuser/bin ] && mkdir /mnt/sdm/home/$myuser/bin
+	logtoboth "> $pfx Copy $myuser login files to $SDMPT/home/$myuser"
+	[ ! -d $SDMPT/home/$myuser ] && mkdir $SDMPT/home/$myuser
+	cp -f /home/$myuser/{.bashrc,.colordiffrc,.dircolors,.emacs,.inputrc,.vimrc,.Xmodmap,.Xdefaults,.tmux.conf} $SDMPT/home/$myuser
+	echo "source /home/$myuser/.bashrc" > $SDMPT/home/$myuser/.bash_profile
+	chmod 755 $SDMPT/home/$myuser/.bash_profile
+	[ ! -d $SDMPT/home/$myuser/bin ] && mkdir $SDMPT/home/$myuser/bin
 	for fd in .icewm \
 		      .lftp \
 		      .ncftp
 	do
-	    [ -d /home/$myuser/$fd ] && cp -a -f /home/$myuser/$fd /mnt/sdm/home/$myuser/$fd
+	    [ -d /home/$myuser/$fd ] && cp -a -f /home/$myuser/$fd $SDMPT/home/$myuser/$fd
 	done
 	
 	logtoboth "> $pfx Copy ssh files"
-	cp -a /rpi/my-ssh-files /mnt/sdm/home/$myuser/.ssh
-	chmod 700 /mnt/sdm/home/$myuser/.ssh
-	mkdir -p /mnt/sdm/home/$myuser/.gnupg
+	cp -a /rpi/my-ssh-files $SDMPT/home/$myuser/.ssh
+	chmod 700 $SDMPT/home/$myuser/.ssh
+	mkdir -p $SDMPT/home/$myuser/.gnupg
 	# This is also set for root (just below). Also see in Phase 1 where /usr/lib/gnupg/scdaemon is hacked
-	echo "disable-scdaemon" > /mnt/sdm/home/$myuser/.gnupg/gpg-agent.conf
-	chmod 700 /mnt/sdm/home/$myuser/.gnupg
-	logtoboth "> $pfx Copy login scripts to /mnt/sdm/root"
-	[ ! -d /mnt/sdm/root/orig ] && mkdir /mnt/sdm/root/orig && mv /mnt/sdm/root/.bashrc /mnt/sdm/root/orig
-	[ -f /mnt/sdm/root/.bash_profile ] && mv /mnt/sdm/root/.bash_profile /mnt/sdm/root/orig
-	cp /home/$myuser/{.bashrc,.colordiffrc,.dircolors,.emacs,.inputrc,.tmux.conf} /mnt/sdm/root
-	echo "source /root/.bashrc" > /mnt/sdm/root/.bash_profile
-	chmod 755 /mnt/sdm/root/.bash_profile
-	cp -a /mnt/sdm/home/$myuser/.ssh /mnt/sdm/root/.ssh
-	chown -R root.root /mnt/sdm/root/.ssh
-	mkdir -p /mnt/sdm/root/.gnupg
-	echo "disable-scdaemon" > /mnt/sdm/root/.gnupg/gpg-agent.conf
-	chmod 700 /mnt/sdm/root/.gnupg
+	echo "disable-scdaemon" > $SDMPT/home/$myuser/.gnupg/gpg-agent.conf
+	chmod 700 $SDMPT/home/$myuser/.gnupg
+	logtoboth "> $pfx Copy login scripts to $SDMPT/root"
+	[ ! -d $SDMPT/root/orig ] && mkdir $SDMPT/root/orig && mv $SDMPT/root/.bashrc $SDMPT/root/orig
+	[ -f $SDMPT/root/.bash_profile ] && mv $SDMPT/root/.bash_profile $SDMPT/root/orig
+	cp /home/$myuser/{.bashrc,.colordiffrc,.dircolors,.emacs,.inputrc,.tmux.conf} $SDMPT/root
+	echo "source /root/.bashrc" > $SDMPT/root/.bash_profile
+	chmod 755 $SDMPT/root/.bash_profile
+	cp -a $SDMPT/home/$myuser/.ssh $SDMPT/root/.ssh
+	chown -R root.root $SDMPT/root/.ssh
+	mkdir -p $SDMPT/root/.gnupg
+	echo "disable-scdaemon" > $SDMPT/root/.gnupg/gpg-agent.conf
+	chmod 700 $SDMPT/root/.gnupg
     fi
     
     logtoboth "> $pfx Copy systemd services"
-    cp $csrc/systemd/*.service         /mnt/sdm/etc/systemd/system
+    cp $csrc/systemd/*.service         $SDMPT/etc/systemd/system
 
-    logtoboth "> $pfx Disable /mnt/sdm/etc/profile.d/wifi-check.sh and sshpwd.sh"
-    [ -f /mnt/sdm/etc/profile.d/wifi-check.sh ] && mv /mnt/sdm/etc/profile.d/wifi-check.sh /mnt/sdm/etc/profile.d/sdm.wifi-check.sh
-    [ -f /mnt/sdm/etc/profile.d/sshpwd.sh ] &&     mv /mnt/sdm/etc/profile.d/sshpwd.sh /mnt/sdm/etc/profile.d/sdm.sshpwd.sh
+    logtoboth "> $pfx Disable $SDMPT/etc/profile.d/wifi-check.sh and sshpwd.sh"
+    [ -f $SDMPT/etc/profile.d/wifi-check.sh ] && mv $SDMPT/etc/profile.d/wifi-check.sh $SDMPT/etc/profile.d/sdm.wifi-check.sh
+    [ -f $SDMPT/etc/profile.d/sshpwd.sh ] &&     mv $SDMPT/etc/profile.d/sshpwd.sh $SDMPT/etc/profile.d/sdm.sshpwd.sh
     
     logfreespace "at end of $pfx Custom Phase 0"
     logtoboth "* $pfx Phase 0 Completed" 
