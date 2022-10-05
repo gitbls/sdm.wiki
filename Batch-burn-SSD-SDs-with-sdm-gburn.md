@@ -4,7 +4,7 @@ sdm-gburn is a convenient way to burn a large number of SD cards for different u
 ```
 username password=thepassword,option,option,...
 ```
-username and password are required unless makeuser=no. All other options are optional. Valid options:
+username is always required. password is required unless makeuser=no. All other options are optional. Valid options:
 
 * **password=*thepassword*** &mdash; The user's password
 * **keymap=*km*** &mdash; Keymap for user. See `sudo /usr/local/sdm/sdm --info keymap`
@@ -13,15 +13,15 @@ username and password are required unless makeuser=no. All other options are opt
 * **wificountry=*thewificountry*** &mdash; WiFi country for user. See `sudo /usr/local/sdm/sdm --info wifi`
 * **wifissid=*wifissidforuser*** &mdash; WiFi SSID
 * **wifipassword=*wifipasswordforuser*** &mdash; WiFi password
-* **hostname=*userhostname*** &mdash; Host name. Default is the username
-* **makeuser=[yes|no]** &mdash; Add new user for given username/password. default is **yes**
-* **sudo=[yes|no]** &mdash; Enable sudo. Default is ***yes***
-* **piwiz=[yes|no]** &mdash; Enable piwiz. Default is ***no***
-* **autologin=[yes|no]** &mdash; Enable autologin. Default is ***no***
-* **reboot=*n*** &mdash; Enable auto reboot at completion of first boot after waiting *n* seconds. Default is 20 seconds
-* **mouse=left** &mdash; Set left-handed mouse for user
-* **b0script=*/full/path/to/myb0script*** &mdash; Provide a b0script. See below for details
-* **b1script=*/full/path/to/myb1script*** &mdash; Provide a b1script. See below for details
+* **hostname=*userhostname*** &mdash; Host name. Default: the username
+* **makeuser=[yes|no]** &mdash; Add new user for given username/password. default: **yes**
+* **sudo=[yes|no]** &mdash; Enable sudo. Default: ***yes***
+* **piwiz=[yes|no]** &mdash; Enable piwiz. Default: ***no***
+* **autologin=[yes|no]** &mdash; Enable autologin. Default: ***no***
+* **reboot=*n*** &mdash; Enable auto reboot at completion of first boot after waiting *n* seconds. Default: 20 seconds
+* **mouse=left** &mdash; Set left-handed mouse for user. Default: right-handed mouse
+* **b0script=*/full/path/to/myb0script*** &mdash; Provide a b0script. See below for details. Default: Not used
+* **b1script=*/full/path/to/myb1script*** &mdash; Provide a b1script. See below for details. Default: Not used
 * **dhcpcd=[dev:name;ipaddress:ipv4ip;router:routerip;dns:dnsip]** &mdash; Append a static network configuration to /etc/dhcpcd.conf. Up to two devices (e.g., eth0 and wlan0) can be configured using separate dhcpcd=. If you require more, open an issue.
 
 All options are provided on a single line, separated by commas. Although order is not important, the parsing is a bit primitive so the format and punctuation is strict. For example
