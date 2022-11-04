@@ -127,7 +127,7 @@ sdm has a broad set of command switches. These can be specified in any case (UPP
 * `--password-root` *password* &mdash; Specify the password for root. See https://github.com/gitbls/sdm/wiki/Passwords for details
 * `--password-same` *arg* &mdash; Specify whether all accounts should have the same password. *arg* can be **yes** or **no**. *All accounts* includes *pi*, the user specified by `--user`, and root, if `--rootpwd` is specified.
 * `--password-user` *password* &mdash; Specify the password for the `--user` user. See https://github.com/gitbls/sdm/wiki/Passwords for details
-* `--plugin plugin-name:"arguments" &mdash; Include the named plugin with its arguments. See https://github.com/gitbls/sdm/wiki/TBD for complete plugin details
+* `--plugin plugin-name:"arguments" &mdash; Include the named plugin with its arguments. See https://github.com/gitbls/sdm/wiki/sdm-Plugins for complete plugin details
 * `--plugin-debug` &mdash; Enable additional debug printout in plugins (useful for plugin development)
 * `--poptions` *value* &mdash; Controls which functions will be performed by sdm-phase1. Possible values include:
     * **apps** &mdash; install the *apps*
