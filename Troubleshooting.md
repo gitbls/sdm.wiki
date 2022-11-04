@@ -12,13 +12,19 @@ sdm places important files in the IMG in `/etc/sdm` that are used to control its
 
 * *custom.ized* tells sdm that the image has been customized. If this exists, sdm will not rerun Phase 0 unless you answer Y to the query at the start of customization. You can avoid the prompt by including the `--redo-customize` switch on the command line.
 
-## Cleaning up dangling mounts
+## Cleaning up dangling mounts and loop devices
+
+sdm tries very hard to clean up after itself. If sdm runs to completion or is able to complete its cleanup handling, there will be no dangling mounts or dangling loop devices.
+
+But, sometimes stuff happens and sdm is prevented from cleaning up.
+
+### Dangling Mounts
 
 If something is not working right, make sure that there are no dangling mounts in the running RasPiOS system. You can end up with a dangling mount if sdm terminates abnormally, either with an error (please report!) or via an operator-induced termination. If sdm is not running, you should see no "/mnt/sdm" mounts (identified with `sudo df'). 
 
 You can unmount them by manually using `sudo umount -v /mnt/sdm/{boot,}`. This will umount /mnt/sdm/boot and then /mnt/sdm. You'll need to delete the dangling loop device also.
 
-## Loop devices
+### Dangling Loop devices
 
 A couple of quick notes on loop devices, which are used to mount the IMG file into the running system.
 
