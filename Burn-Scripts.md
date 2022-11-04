@@ -16,7 +16,7 @@ In the second and third cases, your script wants to do things in the context of 
 
 The argument to both switches is a /complete/path/to/script.
 
-## Logging into /etc/sdm/history
+## Logging to /etc/sdm/history
 * For `--b0script`: Use `logtoboth "string to log"` in your `--b0script`
 * For `--b1script`: `source /usr/local/sdm/sdm-cparse` (for `--b1script`) at the top of your script, then use `logtoboth "string to log"` 
 
