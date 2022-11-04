@@ -126,14 +126,13 @@ sdm has a broad set of command switches. These can be specified in any case (UPP
 * `--password-root` *password* &mdash; Specify the password for root. See https://github.com/gitbls/sdm/wiki/Passwords for details
 * `--password-same` *arg* &mdash; Specify whether all accounts should have the same password. *arg* can be **yes** or **no**. *All accounts* includes *pi*, the user specified by `--user`, and root, if `--rootpwd` is specified.
 * `--password-user` *password* &mdash; Specify the password for the `--user` user. See https://github.com/gitbls/sdm/wiki/Passwords for details
+* `--plugin plugin-name:"arguments" &mdash; Include the named plugin with its arguments. See https://github.com/gitbls/sdm/wiki/TBD for complete plugin details
 * `--poptions` *value* &mdash; Controls which functions will be performed by sdm-phase1. Possible values include:
     * **apps** &mdash; install the *apps*
     * **noautoremove** &mdash; do not do an `apt autoremove`
     * **noupdate** &mdash; do not do an `apt update`
     * **nodmconsole** &mdash; do not enable Display Manager on console (xdm or wdm only)
     * **noupgrade** &mdash; do not do an `apt upgrade`
-    * **novnc** &mdash; do not configure VNC even if `--vnc` on command line
-    * **samba** &mdash; streamlined, promptless Samba install
     * **xapps** &mdash; install the *xapps*
 
     Enter multiple values as a single string separated by commas. For example `--poptions apps,xapps` or `--poptions noupdate,noupgrade`
@@ -155,7 +154,6 @@ sdm has a broad set of command switches. These can be specified in any case (UPP
 * `--udev` *file* &mdash; Copy the udev rule file to /etc/udev/rules.d. `--udev` can be specified multiple times to copy multiple files.
 * `--user` *username* &mdash; Specify a username to be created in the IMG. 
 * `--uid` *uid* &mdash; Use the specified uid rather than the next assignable uid for the new user, if created.
-* `--vnc` *args* &mdash; Install VNC into the image. See https://github.com/gitbls/sdm/wiki/VNC for details.
 * `--vncbase` *base* &mdash; Set the base port for VNC virtual desktops; RealVNC Console service is not changed.
 * `--wifi-country` *countryname* &mdash; Specify the name of the country to use for the WiFi Country setting. See /usr/share/zoneinfo/iso3166.tab for the complete WiFi Country code list. Also see the `--l10n` command switch which will extract the current WiFi Country setting from /etc/wpa_supplicant/wpa_supplicant.conf or /etc/wpa_supplicant/wpa_supplicant-wlan0.conf on the system on which sdm is running.
 * `--wpa` *conffile* &mdash; Specify the wpa_supplicant.conf file to use. You can either specify your wpa_supplicant.conf on the command line, or copy it into your image in your sdm-customphase script. See the sample sdm-customphase for an example. `--wpa` can also be specified when burning the SD Card.
