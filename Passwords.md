@@ -11,6 +11,6 @@ If `--showpwd` is used, passwords will knowingly be logged in /etc/sdm/history.
 
 **However**, if **any** of the password switches (`--password-pi`, `--password-user`, or `--password-root`) are used on the command line, passwords **will** be logged in /etc/sdm/history because the complete sdm command line is logged there. They will also be retained in /etc/sdm/cparams.
 
-**To remove all logged passwords from an sdm-customized IMG or SD card**, simply remove the files /etc/sdm/history and /etc/sdm/cparams. You may want to save them for later use or information unless you have recorded the passwords elsewhere.
+**To remove all logged passwords from an sdm-customized IMG or SD card** (and NOT change any passwords on the IMG or SD Card), simply remove the files /etc/sdm/history and /etc/sdm/cparams. You may want to save them for later use or information unless you have recorded the passwords elsewhere.
 
 Note that if you forget any of the passwords, you can use sdm to reset them by using `sdm --explore` into the IMG or SD Card, and then changing the password for the desired account(s) with the `passwd` command.
