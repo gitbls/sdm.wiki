@@ -1,11 +1,18 @@
-The `--vnc` switch is used to install and configure VNC in your image. The arguments to the `--vnc` switch include:
+Use the vnc plugin to install VNC with the command switch `--plugin vnc:arguments`.
 
-* **real** &mdash; Install RealVNC. This is only needed on RasPiOS Lite, as it's already installed on RasPiOS Desktop versions
-* **tiger** &mdash; Install TigerVNC server for virtual desktops
-* **tight** &mdash; Install TightVNC server for virtual desktops
-* *resolutions* &mdash; Specify a list of resolutions for virtual desktops
+The arguments you specify can enable RealVNC and one of tigervnc or tightvnc.
 
-The arguments **real**, **tiger**, and/or **tight** must precede all resolution settings. see the examples below.
+* **realvnc=resolution** &mdash; Install RealVNC server with the specified resolution on the console. The resolution is optional.
+* **tigervnc=res1,res2,...resn** &mdash; Install tigervnc server with virtual VNC servers for the specified resolutions
+* **tightvnc=res1,res2,...resn** &mdash; Install tightvnc server with virtual VNC servers for the specified resolutions
+
+## Examples
+
+* `--plugin vnc:"realvnc|tigervnc=1280x1024,1600x1200` &mdash; Install RealVNC server for the console and tigervnc virtual desktop servers for the specified resolutions.
+* `--plugin vnc:"realvnc=1600x1200"` &mdash; Install RealVNC server and configure the console for 1600x1200, just as raspi-config VNC configuration does.
+* `--plugin vnc:"tigervnc=1024x768,1600x1200,1280x1024"` &mdash; Install tigervnc virtual desktop servers for the specified resolutions. Only configure RealVNC if it is already installed (e.g., RasPiOS with Desktop IMG).
+
+## Additional Details
 
 By default Virtual VNC desktops are configured with ports 5901, 5902, ... This can be modified with the `--vncbase` *base* switch. For instance, `--vncbase 6400` would place the VNC virtual desktops at ports 6401, 6402, ... Setting `--vncbase` does not change the RealVNC server port.
 
@@ -15,9 +22,3 @@ For RasPiOS Lite, if `--poptions nodmconsole` is specified AND the Display Manag
 
 * **xdm:**&nbsp;`sed -i "s/\#\:0 local \/usr\/bin\/X :0 vt7 -nolisten tcp/\:0 local \/usr\/bin\/X :0 vt7 -nolisten tcp/"  /etc/X11/xdm/Xservers`
 * **wdm:** `sed -i "s/\#\:0 local \/usr\/bin\/X :0 vt7 -nolisten tcp/\:0 local \/usr\/bin\/X :0 vt7 -nolisten tcp/"  /etc/X11/wdm/Xservers`
-
-
-**Examples:**
-
-* `--vnc real,tiger,2540x1350,1880x960,1700x1200,1880x1100` &mdash; Install/enable RealVNC for connecting to the RasPiOS Console on port 5900. Create 4 VNC virtual desktops, each with a different resolution. These VNC Servers are on TCP ports 5901, 5902, 5903, 5904. 
-* `--vnc tiger,1024x768` &mdash; Install TigerVNC Server with one configured virtual desktop resolution on port 5901
