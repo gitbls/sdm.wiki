@@ -6,7 +6,7 @@ sdm, written in Bash, is largely Linux distro-independent and is completely 32-v
 
 In order to do image customization or use `--explore` on an image on a non-RasPiOS host (e.g., x86 or x86_64), you must install the necessary packages:
 
-    sudo apt install qemu-user-static bintfmt-support systemd-container
+    sudo apt install qemu-user-static binfmt-support systemd-container parted
 
 These components enable image customization and `--explore` on an RasPiOS image. If this doesn't work on your x86 Linux system, it may be too old and lacking updated support or fixes. I have tested this on Ubuntu 20.04, and it's able to operate on both RasPiOS 32 and 64-bit images. IMPORTANT: It appears that several Linux distros, such as Debian 10.6.x don't work correctly as of January 2021. Since Ubuntu tends to update more frequently, it has picked up whatever fix is missing from the current released Debian.
 
