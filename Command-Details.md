@@ -165,26 +165,4 @@ sdm has a broad set of command switches. These can be specified in any case (UPP
 
 ## Customization switches that can be used with --burn
 
-These switches can be used with `--burn`. When used this way, they affect only the output SSD/SD Card, and not the IMG file.
-
-* `--apip`
-* `--apssid`
-* `--b1script`
-* `--b2script`
-* `--bootscripts`
-* `--dhcpcd`
-* `--expand-root`
-* `--exports`
-* `--keymap`
-* `--locale`
-* `--noreboot`
-* `--rebootwait`
-* `--password-pi`
-* `--password-user`
-* `--password-root`
-* `--rclocal`
-* `--reboot`
-* `--sysctl`
-* `--timezone`
-* `--wifi-country`
-* `--wpa`
+For a list of switches can be used with `--burn`, see https://github.com/gitbls/sdm/wiki/Burn-Scripts. When used with `--burn`, they affect only the output SSD/SD Card, and not the IMG file.
