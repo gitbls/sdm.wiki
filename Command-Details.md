@@ -121,12 +121,14 @@ sdm has a broad set of command switches. These can be specified in any case (UPP
 * `--mouse left` &mdash; If LXDE is installed, set the Mouse to be left-handed (for those that are in their right mind).
 * `--norestart` or `--noreboot` &mdash; Do not restart the system after the First Boot. This is useful if you set `--restart` when you build the image, but want to disable the automatic restart for a particular SD Card when you burn it.
 * `--nouser` &mdash; Enable customizing an IMG with no user configured. Primarily for use with `sdm-gburn`
+* `--nowait-timesync` &mdash; Don't wait for the system time to sync in sdm FirstBoot
 * `--nspawnsw` *"switches"* &mdash; Provide additional switches for the systemd-nspawn command. See `man systemd-nspawn`.
 * `--password-pi` *password* &mdash; Specify the password for the "pi" user. See https://github.com/gitbls/sdm/wiki/Passwords for details
 * `--password-root` *password* &mdash; Specify the password for root. See https://github.com/gitbls/sdm/wiki/Passwords for details
 * `--password-same` *arg* &mdash; Specify whether all accounts should have the same password. *arg* can be **yes** or **no**. *All accounts* includes *pi*, the user specified by `--user`, and root, if `--rootpwd` is specified.
 * `--password-user` *password* &mdash; Specify the password for the `--user` user. See https://github.com/gitbls/sdm/wiki/Passwords for details
 * `--plugin plugin-name:"arguments" &mdash; Include the named plugin with its arguments. See https://github.com/gitbls/sdm/wiki/TBD for complete plugin details
+* `--plugin-debug` &mdash; Enable additional debug printout in plugins (useful for plugin development)
 * `--poptions` *value* &mdash; Controls which functions will be performed by sdm-phase1. Possible values include:
     * **apps** &mdash; install the *apps*
     * **noautoremove** &mdash; do not do an `apt autoremove`
