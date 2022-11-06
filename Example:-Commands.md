@@ -1,15 +1,15 @@
 
-* `sudo /usr/local/sdm/sdm --customize --poptions apps --apps @myapps --hdmigroup 2 --hdmimode 82 2020-08-20-raspios-buster-armhf-full.img`
+* `sudo sdm --customize --poptions apps --apps @myapps --hdmigroup 2 --hdmimode 82 2020-08-20-raspios-buster-armhf-full.img`
 
     Installs the apps from the list in the file myapps (one line per app) into the image and sets the HDMI settings in /boot/config.txt needed for my monitor.
 
-* `sudo /usr/local/sdm/sdm --burn /dev/sdc --host sky 2020-08-20-raspios-buster-armhf-full.img`
+* `sudo sdm --burn /dev/sdc --host sky 2020-08-20-raspios-buster-armhf-full.img`
 
     sdm burns the image to the SD Card in /dev/sdc and sets the hostname to 'sky'.
 
     **NOTE:** While sdm does check that the device is a block device and is not mounted, it is still a good idea to double check that you're writing to the device you think you are before pressing ENTER.
 
-* `sudo /usr/local/sdm/sdm --explore 2020-08-20-raspios-buster-armhf-full.img`
+* `sudo sdm --explore 2020-08-20-raspios-buster-armhf-full.img`
 
     sdm enters nspawn on the image for you to work on it. For example, you might want to do an *apt update* and *apt upgrade*, install additional packages, or make other configuration or customization changes, before you burn a new SD Card.
 
@@ -17,7 +17,7 @@
 * This is a more complex example with explanations of the switches:
 
 ```
-/usr/local/sdm/sdm $1 \
+sdm $1 \
      --customize \                                            # Customize command
      --logwidth 132 \                                         # Break long log lines at 132 characters
      --l10n \                                                 # Get Localization settings from system sdm is on
