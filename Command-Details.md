@@ -1,48 +1,48 @@
 sdm commands include:
 
-* `sudo /usr/local/sdm/sdm --customize raspios-image.img`
+* `sudo sdm --customize raspios-image.img`
 
     Perform Phase 0 configuration, and drops you in a shell inside the image for Phase 1 customization
 
-* `sudo /usr/local/sdm/sdm --burn /dev/sdX --host hostname raspios-image.img`
+* `sudo sdm --burn /dev/sdX --host hostname raspios-image.img`
 
     Burns the IMG file onto the specified SD card and sets the hostname on the card.
 
-* `sudo /usr/local/sdm/sdm --burnfile customized-for-myhostname.img --host myhostname raspios-image.img`
+* `sudo sdm --burnfile customized-for-myhostname.img --host myhostname raspios-image.img`
 
     Burns the IMG file to the specified SD Card Image and sets the hostname. The customized IMG file must be burned to an SD Card to be used.
 
-* `sudo /usr/local/sdm/sdm --explore raspios-image.img`
+* `sudo sdm --explore raspios-image.img`
 
     ***OR***
 
-    `sudo /usr/local/sdm/sdm --explore /dev/sdX`
+    `sudo sdm --explore /dev/sdX`
 
     Uses systemd-nspawn to "go into" the IMG file (first example) or SD Card (second example) to explore and/or make manual changes to the image. When using `--explore` there is no access to the files in the running system.
 
-* `sudo /usr/local/sdm/sdm --extend [--xmb nnn] raspios-image.img`
+* `sudo sdm --extend [--xmb nnn] raspios-image.img`
 
     Extends the image by the specified size and exits.
 
-* `sudo /usr/local/sdm/sdm --shrink raspios-image.img`
+* `sudo sdm --shrink raspios-image.img`
 
     Shrinks the image to be as small as possible and exits.
 
-* `sudo /usr/local/sdm/sdm --ppart raspios-image.img`
+* `sudo sdm --ppart raspios-image.img`
 
     Prints the partition tables in the IMG file.
 
-* `sudo /usr/local/sdm/sdm --mount raspios-image.img`
+* `sudo sdm --mount raspios-image.img`
 
     ***OR***
 
-    `sudo /usr/local/sdm/sdm --mount /dev/sdX`
+    `sudo sdm --mount /dev/sdX`
 
     Mounts the IMG file (first example) or SD Card (second example) onto the running system. This enables you to manually and easily copy files from the running RasPiOS system into the IMG.
 
     **NOTE: BE VERY CAREFUL!** When you use the `--mount` command you're running as root with access to everything! If you copy or delete a file and neglect to prefix the file directory reference with **/mnt/sdm** you will modify your running system.
 
-* `sudo /usr/local/sdm/sdm --info` *what* &mdash; Display one of the databases that specify timezones, locale, keymaps, and wifi-country. The *what* argument can be one of `time`, `locale`, `keymap`, or `wifi`. The requested database is displayed with the `less` command. `--info help` will display the list of options.
+* `sudo sdm --info` *what* &mdash; Display one of the databases that specify timezones, locale, keymaps, and wifi-country. The *what* argument can be one of `time`, `locale`, `keymap`, or `wifi`. The requested database is displayed with the `less` command. `--info help` will display the list of options.
 
 ## Command switches
 
@@ -98,7 +98,7 @@ sdm has a broad set of command switches. These can be specified in any case (UPP
     * `persistent`: Makes a permanent journal in /var/log
     * `volatile`: The journal is in memory and not retained across system restarts
     * `none`: There is no system journal
-* `--keymap` *keymapname* &mdash; Specifies the keymap to set into the image, or burn onto the SD Card. `--keymap` can be specified when customizing the image and/or when burning the SD card. Specifying `--keymap` with `--burn` overrides whatever is in the image. Also see `--l10n`. See `sudo /usr/local/sdm/sdm --info keymap` or the *layout* section in /usr/share/doc/keyboard-configuration/xorg.list for a complete list of keymaps.
+* `--keymap` *keymapname* &mdash; Specifies the keymap to set into the image, or burn onto the SD Card. `--keymap` can be specified when customizing the image and/or when burning the SD card. Specifying `--keymap` with `--burn` overrides whatever is in the image. Also see `--l10n`. See `sudo sdm --info keymap` or the *layout* section in /usr/share/doc/keyboard-configuration/xorg.list for a complete list of keymaps.
 * `--l10n` &mdash; Build the image with the Keymap, Locale, Timezone, and WiFi Country of the system on which sdm is running. Note that the switch name is (lowercase) *L10N*, which is shorthand for "localization", just like *I18N* is shorthand for "internationalization". Both `--l10n` and `--L10n` are accepted.
 * `--loadlocal USB` &mdash; WiFi Credentials are read from a USB device. The switch keyword value USB is required. The Credentials must be in the file `local-settings.txt` in the root directory of the USB device. `local-settings.txt` has three text lines in it, specifying the WiFi Country, WiFi SSID and password in the format:
 
@@ -113,7 +113,7 @@ sdm has a broad set of command switches. These can be specified in any case (UPP
     In addition to the switch value USB, the `--loadlocal` switch also accepts the values `flashled` and `internet`. The `flashled` value causes the First Boot process to flash the green Pi LED with progress indicators. See https://github.com/gitbls/sdm/wiki/LED-Flashing for details. The `internet` value causes First Boot to check that the Pi has Internet access. If there is no internet access, First Boot will restart the load from USB process.
 
 * `--loadlocal wifi` &mdash; Starts a WiFi Captive Portal to obtain and test the WiFi Credentials during the First Boot. See https://github.com/gitbls/sdm/wiki/Captive-Portal for details. The *flashled* and *internet* options are not supported with `--loadlocal wifi`.
-* `--locale` *localename* &mdash; The locale is specified just as you'd set it in raspi-config. For example, in the USA, one might use en_US.UTF-8, and in the UK en_UK.UTF-8. See `sudo /usr/local/sdm/sdm --info locale` or /usr/share/i18n/SUPPORTED for a complete locale list.
+* `--locale` *localename* &mdash; The locale is specified just as you'd set it in raspi-config. For example, in the USA, one might use en_US.UTF-8, and in the UK en_UK.UTF-8. See `sudo sdm --info locale` or /usr/share/i18n/SUPPORTED for a complete locale list.
 * `--logwidth` *N* &mdash; Set the maximum log line width before lines are split. Default is 96 characters.
 * `--lxde-config` *args* &mdash; Copy the specified LXDE app configuration files into the image. See https://github.com/gitbls/sdm/wiki/Using-LXDE-Config
 * `--modprobe` *file* &mdash; Copy the modprobe file to /etc/modprobe.d. `--modprobe` can be specified multiple times to copy multiple files.
@@ -152,7 +152,7 @@ sdm has a broad set of command switches. These can be specified in any case (UPP
 * `--swap` *n* &mdash; Set the swap size to *n*MB. This overrides `--disable swap`
 * `--sysctl` *file* &mdash; Copy the specified file into the image in /etc/sysctl.d. `--sysctl` can be speicified multiple times to copy multiple files.
 * `--systemd-config` *item*:*file* &mdash; Specify config files for the various systemd functions. *item* is one of: 	    `login`, `network`, `resolve`, `system`, `timesync`, `user`. The specified file is put into the directory /etc/systemd/*item*.conf.d, and the filename must be terminated with ".conf" in order for systemd to process them during systemd initialization. See the corresponding man page for details: `man logind.conf`, `man networkd.conf`, `man resolved.conf`, `man systemd-system.conf`, `man timesyncd.conf`, and `man systemd-user.conf`. The most useful of these is probably 'timesync', which lets you easily set a time server address.
-* `--timezone` *tzname* &mdash; Set the timezone for the system.  See `sudo /usr/local/sdm/sdm --info time` or `sudo timedatectl list-timezones | less` for a complete list of timezones.
+* `--timezone` *tzname* &mdash; Set the timezone for the system.  See `sudo sdm --info time` or `sudo timedatectl list-timezones | less` for a complete list of timezones.
 * `--udev` *file* &mdash; Copy the udev rule file to /etc/udev/rules.d. `--udev` can be specified multiple times to copy multiple files.
 * `--user` *username* &mdash; Specify a username to be created in the IMG. 
 * `--uid` *uid* &mdash; Use the specified uid rather than the next assignable uid for the new user, if created.
