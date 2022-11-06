@@ -28,3 +28,17 @@ Installation is simple. sdm must be installed in and uses the path `/usr/local/s
     sudo chmod -R 755 /usr/local/sdm/*
     sudo chmod 644 /usr/local/sdm/{sdm-apps-example,sdm-xapps-example} /usr/local/sdm/1piboot/1piboot.conf
     sudo apt install systemd-container qemu-user-static binfmt-support --no-install-recommends --yes
+    #
+    # Copy the plugins
+    #
+    sudo mkdir -p /usr/local/sdm/plugins /usr/local/sdm/local-plugins
+    sudo curl -L https://raw.githubusercontent.com/gitbls/sdm/master/plugins/apt-cacher-ng -o /usr/local/sdm/plugins/apt-cacher-ng
+    sudo curl -L https://raw.githubusercontent.com/gitbls/sdm/master/plugins/apt-file -o /usr/local/sdm/plugins/apt-file
+    sudo curl -L https://raw.githubusercontent.com/gitbls/sdm/master/plugins/clockfake -o /usr/local/sdm/plugins/clockfake
+    sudo curl -L https://raw.githubusercontent.com/gitbls/sdm/master/plugins/postfix -o /usr/local/sdm/plugins/postfix
+    sudo curl -L https://raw.githubusercontent.com/gitbls/sdm/master/plugins/rxapp -o /usr/local/sdm/plugins/rxapp
+    sudo curl -L https://raw.githubusercontent.com/gitbls/sdm/master/plugins/samba -o /usr/local/sdm/plugins/samba
+    sudo curl -L https://raw.githubusercontent.com/gitbls/sdm/master/plugins/sdm-plugin-template -o /usr/local/sdm/plugins/sdm-plugin-template
+    sudo curl -L https://raw.githubusercontent.com/gitbls/sdm/master/plugins/vnc -o /usr/local/sdm/plugins/vnc
+    sudo chmod 755 /usr/local/sdm/plugins/*
+
