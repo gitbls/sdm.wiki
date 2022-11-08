@@ -40,5 +40,6 @@ Installation is simple. sdm must be installed in and uses the path `/usr/local/s
     sudo curl -L https://raw.githubusercontent.com/gitbls/sdm/master/plugins/samba -o /usr/local/sdm/plugins/samba
     sudo curl -L https://raw.githubusercontent.com/gitbls/sdm/master/plugins/sdm-plugin-template -o /usr/local/sdm/plugins/sdm-plugin-template
     sudo curl -L https://raw.githubusercontent.com/gitbls/sdm/master/plugins/vnc -o /usr/local/sdm/plugins/vnc
+    sudo curl -L https://raw.githubusercontent.com/gitbls/sdm/master/plugins/wsdd -o /usr/local/sdm/plugins/wsdd
     sudo chmod 755 /usr/local/sdm/plugins/*
 
