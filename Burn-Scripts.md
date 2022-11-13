@@ -37,6 +37,7 @@ These switches can be used with `--burn`. When used this way, they affect only t
 * `--dhcpcd`
 * `--expand-root`
 * `--exports`
+* `--hostname`
 * `--keymap`
 * `--locale`
 * `--noreboot`
