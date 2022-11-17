@@ -53,5 +53,6 @@ These switches can be used with `--burn`. When used this way, they affect only t
 * `--reboot`
 * `--sysctl`
 * `--timezone`
+* `--user`
 * `--wifi-country`
 * `--wpa`
