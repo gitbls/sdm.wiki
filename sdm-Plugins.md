@@ -10,6 +10,8 @@ Other plugins are planned. If there are any specific plugins you're interested i
 
 You can add your own plugins as well. Put the plugin in /usr/local/sdm/local-plugins, and it will be automatically found. sdm looks at local-plugins first, so you can override an sdm-provided plugin with your modifications if desired.
 
+You can also specify the plugin name with a full path. sdm will copy the plugin to /usr/local/sdm/local-plugins if it does not exist or the one specified is newer than the one in local_plugins.
+
 ## Invoking a plugin on the sdm command line
 
 Specify each plugin with a separate `--plugin` switch:
@@ -119,6 +121,15 @@ Only one of tigervnc or tightvnc can be installed and configured on a system by 
 * `--plugin vnc:"realvnc|tigervnc=1280x1024,1600x1200` &mdash; Install RealVNC server for the console and tigervnc virtual desktop servers for the specified resolutions.
 * `--plugin vnc:"realvnc=1600x1200"` &mdash; Install RealVNC server and configure the console for 1600x1200, just as raspi-config VNC configuration does.
 * `--plugin vnc:"tigervnc=1024x768,1600x1200,1280x1024"` &mdash; Install tigervnc virtual desktop servers for the specified resolutions. Only configure RealVNC if it is already installed (e.g., RasPiOS with Desktop IMG).
+
+### wsdd
+
+wsdd is the Web Service Discovery host daemon. It's very useful in Windows/Samba environments. You can read about it at https://github.com/christgau/wsdd
+
+#### Arguments
+
+* **wsddswitches=switchlist** &mdash; List of switches to write into /etc/default/wsdd
+* **localsrc=/path/to/files** &mdash; Local directory with cached copy of wsdd (files: wsdd.py wsdd.8 wsdd.defaults wsdd.service)
 
 ### sdm-plugin-template
 
