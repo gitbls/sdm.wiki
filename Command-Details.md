@@ -22,7 +22,7 @@ sdm commands include:
 
 * `sudo sdm --extend [--xmb nnn] raspios-image.img`
 
-    Extends the image by the specified size and exits.
+    Extends the image by the specified size and exits. The `--extend [--xmb nnn]` switch can also be used in conjunction with `--customize`. The IMG is extended before starting customization.
 
 * `sudo sdm --shrink raspios-image.img`
 
