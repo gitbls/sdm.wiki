@@ -120,7 +120,7 @@ sdm has a broad set of command switches. These can be specified in any case (UPP
 * `--motd` *file* &mdash; Copy the specified file to /etc/motd. The original /etc/motd is renamed to /etc/motd.orig. You can easily create a null message of the day by using `--motd /dev/null`
 * `--mouse left` &mdash; If LXDE is installed, set the Mouse to be left-handed (for those that are in their right mind).
 * `--norestart` or `--noreboot` &mdash; Do not restart the system after the First Boot. This is useful if you set `--restart` when you build the image, but want to disable the automatic restart for a particular SD Card when you burn it.
-* `--nouser` &mdash; Enable customizing an IMG with no user configured. Primarily for use with `sdm-gburn`
+* `--nouser` &mdash; Enable customizing an IMG with no user configured. This is useful if you want to late-create the user, either with `sdm --burn` or sdm-gburn.
 * `--nowait-timesync` &mdash; Don't wait for the system time to sync in sdm FirstBoot
 * `--nspawnsw` *"switches"* &mdash; Provide additional switches for the systemd-nspawn command. See `man systemd-nspawn`.
 * `--password-pi` *password* &mdash; Specify the password for the "pi" user. See https://github.com/gitbls/sdm/wiki/Passwords for details
