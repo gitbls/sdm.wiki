@@ -1,10 +1,10 @@
 ## Compatibility &mdash; Non-Pi Linux and Pi 32-bit vs 64-bit
 
-sdm only performs customization on RasPiOS images. However, sdm itself can run on other Linux platforms.
+sdm only performs customization of RasPiOS images. However, sdm itself can run on other Linux platforms.
 
 sdm, written in Bash, is largely Linux distro-independent and is completely 32-vs-64-bit agnostic.
 
-As of sdm V7.2, sdm itself can now Debian-like distros on x86_64. In addition, sdm running on 32-bit ARM can now operate on 64-bit ARM RasPiOS images. sdm also runs on the [Windows Subsystem for Linux (WSL)](https://github.com/gitbls/sdm/wiki/Using-sdm-on-Windows-WSL)
+As of sdm V7.2, sdm itself can now be run on x86_64 Debian-like distros. In addition, sdm running on 32-bit ARM can now operate on 64-bit ARM RasPiOS images. sdm also runs on the [Windows Subsystem for Linux (WSL)](https://github.com/gitbls/sdm/wiki/Using-sdm-on-Windows-WSL)
 
 In order to do image customization or use `--explore` on an image when running on a non-RasPiOS host (e.g., x86 or x86_64), install the necessary packages:
 
@@ -14,6 +14,6 @@ These components enable image customization and `--explore` on an RasPiOS image.
 
 Running on **64-bit RasPiOS** sdm can perform all functions: customize, explore, burn, and mount both 32-bit and 64-bit RasPiOS images.
 
-Running on **32-bit RasPiOS** sdm can also perform all functions. However, when operating on 64-bit RasPiOS images qemu emulation (which runs more slowly) must be used in Phase1, post-install, and burn b0script/b1script functions.
+Running on **32-bit RasPiOS** sdm can also perform all functions. However, when operating on 64-bit RasPiOS images qemu emulation (which runs more slowly) must be used in Phase1, post-install, and burn b0script/b1script functions, as well as Phase 1 and post-install phases in Plugins.
 
-Running on **x86 Debian-like distros**, sdm can also perform all functions. However, qemu emulation must be used in Phase1, post-install, and burn b0script/b1script functions.
+Running on **x86 Debian-like distros**, sdm can also perform all functions. However, as with 32-bit RasPiOS, qemu emulation must be used in Phase1, post-install, and burn b0script/b1script functions and Plugin Phase 1 and post-install phases
