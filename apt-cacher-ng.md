@@ -1,5 +1,3 @@
-# apt-cacher-ng
-
 apt-cacher-ng is a great RasPiOS package, and practically essential if you have more than a couple of Pi systems. The savings in download MB and installation wait time is really quite impressive.
 
 For example, in the video https://www.youtube.com/watch?v=CpntmXK2wpA at 9:44 a quick demonstration shows a 175MB apt update reduced from *40 seconds* with 175MB of internet download to *5 seconds* of LAN-only (no internet) download. Per Pi. The more Pis you have, the more you save.
