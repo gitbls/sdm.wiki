@@ -56,6 +56,18 @@ apt-file installs the *apt-file* command and builds the database. This is very h
 
 There are no `--plugin` arguments for apt-file
 
+### btwifiset
+
+btwifiset is a service that enables WiFi SSID and password configuration over Bluetooth using an iOS app. Once the service is running, you can use the BTBerryWifi iOS app to connect to the service running on your Pi and configure the WiFi. See https://github.com/nksan/Rpi-SetWiFi-viaBluetooth for details on btwifiset itself.
+
+#### Arguments
+
+* **country** &mdash; The WiFi country code. This argument is mandatory
+* **localsrc** &mdash; Locally accessible directory where the btwifiset.py can be found, instead of downloading from GitHub
+* **btwifidir** &mdash; Directory where btwifiset will be installed. [Default: */usr/local/btwifiset*]
+* **timeout** &mdash; After *timeout* seconds the btwifiset service will exit [Default: *15 minutes*]
+* **logfile** &mdash; Full path to btwifiset log file [Default: *Writes to syslog*]
+
 ### clockfake
 
 The fake-hwclock provided with RasPiOS runs hourly as a cron job. clockfake does the same thing as fake-hwclock, but you control the interval, and it's always running. Lower overhead, less processes activated, and more control. What could be better? ;)
@@ -185,3 +197,7 @@ For instance:
 ```
 2022-11-01 19:32:24 D!Plugin sdm-plugin-template: Test printout from sdm-plugin-template
 ```
+<br>
+<form>
+<input type="button" value="Back" onclick="history.back()">
+</form>
